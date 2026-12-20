@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SCMS 2027 program app</title>
+<meta name="description" content="The full program for the Society for Cinema &amp; Media Studies 2027 conference in Montréal, March 17–20, 2027. Browse sessions by day and time, search people, papers and institutions, and star sessions into your own schedule.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Overpass:wght@600;800&family=Roboto:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
+<style>
+/* --pur is the accent. --purt is the same accent, lightened for text in dark mode. */
+:root{color-scheme:light dark;--pur:#8b3fe9;--purt:light-dark(#7a2fd8,#c4a0ff);--tint:light-dark(#f4edfe,#2a1c42);--bg:light-dark(#ffffff,#130e1b);--ink:light-dark(#1b1426,#f2eef8);--soft:light-dark(#5c5469,#b9b0c8);--line:light-dark(#e4dcf0,#35294a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Roboto,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Overpass,Roboto,sans-serif;line-height:1.15;margin:0}
+.wrap{max-width:900px;margin:0 auto;padding-inline:16px}
+.sc{font-variant:small-caps;white-space:nowrap}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+button,input,select{font:inherit;color:inherit}button{cursor:pointer}
+[hidden]{display:none!important}
+:focus-visible{outline:3px solid var(--purt);outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+/* Header graphic: header.jpg, 1800 x 360. Pinned on phones; scrolls away on wider screens while the controls stay. */
+.hero{background:#130e1b;position:sticky;top:0;z-index:3}
+.hero img{display:block;width:100%;max-width:1800px;height:auto;aspect-ratio:5/1;margin:auto}
+.ctl{position:sticky;top:calc(20vw - 1px);z-index:3;background:var(--pur);color:#fff;box-shadow:0 2px 10px rgb(20 5 40/.22)}
+@media(min-width:700px),(max-height:500px){.hero{position:static}.ctl{top:0}}
+.ctl .wrap{padding-top:10px}
+.ctl :focus-visible{outline-color:#fff;outline-offset:-3px}
+#q{display:block;width:100%;height:44px;border:0;border-radius:8px;padding:0 14px;font-size:16px;background:#fff;color:#1b1426;color-scheme:light}
+#q::placeholder{color:#6a6178;opacity:1}
+.ctl nav{display:flex}
+.ctl button{flex:1 1 auto;min-height:44px;padding:0 6px;border:0;background:none;color:#fff;font-weight:500;white-space:nowrap;border-bottom:4px solid transparent}
+.ctl button[aria-current=true]{border-bottom-color:#fff}
+.sub{background:var(--bg);color:var(--ink);border-bottom:1px solid var(--line)}
+.sub .wrap{padding-block:0;display:flex;overflow-x:auto;scrollbar-width:none}
+.sub button{color:var(--soft);line-height:1.15;min-height:48px}
+.sub button[aria-current=true]{color:var(--purt);border-bottom-color:var(--pur)}
+.sub.az button{flex:1 0 33px;padding:0;min-height:44px}
+</style>
+<h1 class="vh">SCMS 2027 Montréal conference program, March 17–20, 2027</h1>
+<div class="hero"><img src="header.jpg" width="1800" height="360" alt="SCMS 2027 Montréal, over a night view of downtown Montréal"></div>
+<div class="ctl" id="ctl">
+<div class="wrap">
+<input id="q" type="search" aria-label="Search the program" placeholder="Search names, papers, institutions, rooms" autocomplete="off" enterkeyhint="search">
+<nav aria-label="Views">
+<button data-go="day" id="t-day">Sessions</button>
+<button data-go="people" id="t-people">People</button>
+<button data-go="mine" id="t-mine">My schedule</button>
+</nav>
+</div>
+<div class="sub" id="sub"><div class="wrap" id="subin"></div></div>
+</div>
+<style>
+main{min-height:80vh}
+.tools{display:flex;flex-wrap:wrap;gap:8px;padding-top:14px}
+.tools select,.btn{min-height:44px;border:1px solid var(--line);border-radius:8px;background:var(--bg);padding:0 12px;font-size:16px}
+.tools select{flex:1 1 150px;max-width:260px}
+.jump{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:6px;flex:1 0 100%}
+.jump button{min-height:50px;border:0;border-radius:8px;background:var(--tint);color:var(--purt);font-weight:500;font-size:13px;line-height:1.2;padding:4px 0;white-space:nowrap}
+.jump b{display:block;font:800 17px/1.2 Overpass,sans-serif}
+.btn{color:var(--purt);font-weight:500}
+.sum{margin:18px 0 0;color:var(--soft)}
+.slot{padding:26px 0 8px;border-bottom:2px solid var(--pur);scroll-margin-top:var(--off)}
+.slot h2{font-size:24px;font-weight:800;color:var(--purt)}
+.slot p{margin:2px 0 0;color:var(--soft)}
+.now{display:inline-block;background:var(--pur);color:#fff;border-radius:4px;font:500 13px/1.6 Roboto,sans-serif;padding:0 8px;margin-left:8px;vertical-align:middle}
+.ev{display:flex;flex-wrap:wrap;gap:2px 14px;background:var(--tint);border-radius:8px;padding:12px 14px;margin-top:22px}
+.ev b{font-weight:500}.ev span{color:var(--soft)}
+.card{position:relative;border-bottom:1px solid var(--line);scroll-margin-top:var(--off)}
+summary{list-style:none;display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:10px;padding:14px 48px 14px 0;cursor:pointer}
+summary::-webkit-details-marker{display:none}
+.code{font:800 18px/1.25 Overpass,sans-serif;color:var(--purt)}
+.ti{font:600 18px/1.25 Overpass,sans-serif;display:block;text-wrap:pretty}
+.ty{display:block;font-size:14px;font-weight:500;color:var(--purt);margin-bottom:2px}
+.su{display:block;margin-top:2px}
+.rm{display:block;font-size:14px;color:var(--soft);margin-top:5px}
+.hit{display:block;font-size:14px;margin-top:6px;padding-left:10px;border-left:3px solid var(--line)}
+.star{position:absolute;right:-6px;top:6px;width:48px;height:48px;border:0;background:none;color:var(--soft);padding:12px}
+.star svg{width:24px;height:24px;display:block;fill:none;stroke:currentColor;stroke-width:1.8}
+.star[aria-pressed=true]{color:var(--purt)}.star[aria-pressed=true] svg{fill:currentColor}
+.body{padding:0 0 16px calc(2.6em + 10px)}
+.ln{padding:8px 0;border-top:1px solid var(--line)}
+.role{display:block;font-size:14px;color:var(--soft)}
+.who{font-weight:500}.inst{color:var(--soft)}
+button.who{border:0;background:none;padding:0;text-align:left;color:var(--purt)}
+.pt{margin-top:2px}
+.dia{color:var(--purt);font-size:11px;margin:0 7px;vertical-align:2px}
+.empty{padding:44px 0;color:var(--soft);max-width:34em}
+mark{background:light-dark(#e6d5ff,#55338f);color:inherit;border-radius:2px}
+.more{display:block;width:100%;margin-top:18px}
+.warn{margin:10px 0 0;font-size:14px;font-weight:500;color:var(--purt)}
+@media(max-width:600px){.body{padding-left:0}}
+</style>
+<main class="wrap" id="main"></main>
+<style>
+.pp{padding:12px 0;border-bottom:1px solid var(--line)}
+.pp h3{font:500 17px/1.3 Roboto,sans-serif}
+.pp .inst{font-size:15px}
+.pp a{display:grid;grid-template-columns:2.6em minmax(0,1fr);gap:10px;min-height:44px;padding:8px 0 4px;color:inherit;text-decoration:none}
+.pp a:hover .t{text-decoration:underline}
+.pp .t{display:block;line-height:1.35}.pp .m{font-size:14px;color:var(--soft)}
+footer{color:var(--soft);font-size:14px;padding-block:36px 56px}
+</style>
+<footer class="wrap">Working draft from the conference schedule as of <span id="asof"></span>. Rooms, times and presenters may change. Starred sessions are saved in this browser, on this device only.</footer>
+<script src="program-data.js"></script>
+<script>
+{
+const P=window.PROGRAM,$=s=>document.querySelector(s),main=$('#main'),qi=$('#q'),ctl=$('#ctl');
+const DAYS=[...new Map(P.slots.map(x=>[x.dt,x.d])).entries()].map(([dt,d])=>({dt,d,k:d.slice(0,3).toLowerCase(),n:+dt.slice(8)}));
+const S=P.slots.flatMap(x=>x.s.map(s=>(s.x=x,s))),byCode=new Map(S.map(s=>[s.c.toLowerCase(),s])),byId=new Map(S.map(s=>[s.id,s]));
+$('#asof').textContent=P.asOf;
+
+/* ---- text: everything from the data is escaped; only <i> is kept ---- */
+const esc=t=>t.replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const XT={'ø':'o','ł':'l','ı':'i','đ':'d','æ':'ae','œ':'oe','ß':'ss'};
+const fch=c=>/['’‘ʻ]/.test(c)?'':c.normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[øłıđæœß]/g,m=>XT[m]).replace(/[^\p{L}\p{N}]/gu,' ');
+const fold=t=>t.replace(/['’‘ʻ]/g,'').normalize('NFD').replace(/[̀-ͯ]/g,'').toLowerCase().replace(/[øłıđæœß]/g,m=>XT[m]).replace(/[^\p{L}\p{N}]+/gu,' ').trim();
+const bare=t=>t.replace(/<\/?i>/g,'');
+let toks=[];
+const has=h=>toks.every(t=>(' '+h).includes(' '+t)),any=h=>toks.some(t=>(' '+h).includes(' '+t));
+function T(t){ /* escape, keep italics, mark search matches */
+  const parts=t.split(/(<\/?i>)/);
+  if(!toks.length)return parts.map(p=>p==='<i>'||p==='</i>'?p:esc(p)).join('');
+  const ch=[...bare(t)],map=[];let f=' ';map.push(-1);
+  ch.forEach((c,i)=>{for(const g of fch(c)){f+=g;map.push(i)}});
+  const on=new Set();
+  for(const k of toks){let i=-1;while((i=f.indexOf(' '+k,i+1))>=0)for(let j=1;j<=k.length;j++)on.add(map[i+j])}
+  let n=0;
+  return parts.map(p=>p==='<i>'||p==='</i>'?p:[...p].map(c=>on.has(n++)?'\u0001'+esc(c)+'\u0002':esc(c)).join('')).join('').replace(/\u0002\u0001/g,'').replace(/\u0001/g,'<mark>').replace(/\u0002/g,'</mark>');
+}
+const time=t=>esc(t).replace(/\b([ap]\.m\.)/g,'<span class="sc">$1</span>');
+const startTime=x=>{const h=Math.floor(x.a/60),m=x.a%60;return(h%12||12)+':'+String(m).padStart(2,'0')+(h<12?' a.m.':' p.m.')};
+const full=w=>(w.f+' '+w.la).trim();
+for(const s of S)s.h=fold([s.c,s.c.replace(/0(?=\d$)/,''),'session '+s.x.l,s.ty,bare(s.ti),bare(s.su),s.rm,s.fl,...s.ch.map(c=>full(c)+' '+bare(c.i)),...s.p.map(p=>p.w.map(w=>full(w)+' '+bare(w.i)).join(' ')+' '+bare(p.ti))].join(' '));
+for(const p of P.people)p.h=fold(full(p)+' '+p.la+' '+p.i.map(bare).join(' '));
+
+/* ---- starred sessions: saved by a permanent id, so a star follows a session that changes rooms or codes ---- */
+const KEY='scms27-stars-v2';let stars=new Set();
+try{const v=localStorage.getItem(KEY);
+  stars=new Set(v?JSON.parse(v):JSON.parse(localStorage.getItem('scms27-stars')||'[]').map(c=>byCode.get(String(c).toLowerCase())?.id).filter(Boolean))}catch(e){}
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify([...stars]))}catch(e){}};
+const mineS=()=>S.filter(s=>stars.has(s.id));
+
+/* ---- Montréal clock, for "On now" ---- */
+const clock=()=>{const o={};for(const p of new Intl.DateTimeFormat('en-CA',{timeZone:'America/Toronto',year:'numeric',month:'2-digit',day:'2-digit',hour:'2-digit',minute:'2-digit',hourCycle:'h23'}).formatToParts(new Date()))o[p.type]=p.value;return{dt:o.year+'-'+o.month+'-'+o.day,m:+o.hour*60+ +o.minute}};
+const isNow=x=>{const c=clock();return c.dt===x.dt&&c.m>=x.a&&c.m<x.b};
+
+let view='day',day=(DAYS.find(d=>d.dt===clock().dt)||DAYS[0]).k,letter='A',floor='',type='',q='',limit=60;
+const person=w=>'<button class="who" data-p="'+esc(full(w))+'">'+T(full(w))+'</button>'+(w.i?'<span class="dia" aria-hidden="true">◆</span><span class="inst">'+T(w.i)+'</span>':'');
+function body(s){
+  return s.ch.map(c=>'<div class="ln"><span class="role">'+esc(c.r)+'</span>'+person(c)+'</div>').join('')
+  +s.p.map(p=>'<div class="ln">'+p.w.map(person).join(' <i>and</i> ')+(p.ti?'<div class="pt">'+T(p.ti)+'</div>':'')+'</div>').join('')
+  ||'<div class="ln inst">Details to come.</div>';
+}
+function hits(s){
+  if(!toks.length)return'';
+  const l=[...s.ch.map(c=>[fold(full(c)+' '+bare(c.i)),()=>esc(c.r)+': '+T(full(c))+(any(fold(bare(c.i)))?', '+T(c.i):'')]),
+    ...s.p.map(p=>[fold(p.w.map(w=>full(w)+' '+bare(w.i)).join(' ')+' '+bare(p.ti)),()=>p.w.map(w=>T(full(w))+(any(fold(bare(w.i)))?', '+T(w.i):'')).join(' and ')+(p.ti?': '+T(p.ti):'')])];
+  let m=l.filter(x=>has(x[0]));if(!m.length)m=l.filter(x=>any(x[0]));
+  return m.slice(0,3).map(x=>'<span class="hit">'+x[1]()+'</span>').join('');
+}
+const starB=s=>{const on=stars.has(s.id);return'<button class="star" data-id="'+s.id+'" aria-pressed="'+on+'" aria-label="'+s.c+' in my schedule"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.5l2.9 6.1 6.6.8-4.9 4.6 1.3 6.6L12 17.3 6.1 20.6l1.3-6.6L2.5 9.4l6.6-.8z"/></svg></button>'};
+const card=s=>'<div class="card" id="'+s.c.toLowerCase()+'"><details data-id="'+s.id+'"><summary><span class="code">'+T(s.c)+'</span><span>'+(s.ty?'<span class="ty">'+T(s.ty)+'</span>':'')+'<span class="ti">'+T(s.ti)+'</span>'+(s.su?'<span class="su">'+T(s.su)+'</span>':'')+'<span class="rm">'+(s.rm?T(s.rm)+' · '+T(s.fl):'Room to come')+'</span>'+hits(s)+'</span></summary><div class="body"></div></details>'+starB(s)+'</div>';
+const ev=e=>'<div class="ev"><b>'+esc(e.n)+'</b><span>'+(DAYS.some(d=>d.dt===e.dt)?'':esc(e.d)+', ')+time(e.t)+'</span>'+(isNow(e)?'<span class="now">On now</span>':'')+'</div>';
+const slotHead=(x,withDay)=>'<div class="slot" id="slot-'+x.l.toLowerCase()+'"><h2>Session '+x.l+(isNow(x)?'<span class="now">On now</span>':'')+'</h2><p>'+(withDay?esc(x.d)+' · ':'')+time(x.t)+'</p></div>';
+const pass=s=>(!floor||s.fl===floor)&&(!type||(type==='panel'?!s.ty:type==='round'?s.ty==='Roundtable':/Workshop/.test(s.ty)));
+const opts=(l,v)=>l.map(([k,n])=>'<option value="'+esc(k)+'"'+(k===v?' selected':'')+'>'+esc(n)+'</option>').join('');
+const FL=[['','All floors'],...[...new Set(S.map(s=>s.fl).filter(Boolean))].map(f=>[f,f])],TY=[['','All formats'],['panel','Panels'],['round','Roundtables'],['work','Workshops']];
+const filters=()=>'<select id="floor" aria-label="Floor">'+opts(FL,floor)+'</select><select id="type" aria-label="Format">'+opts(TY,type)+'</select>';
+const found=()=>{const m=q.trim().match(/^([a-r])\s*0?(\d{1,2})$/i);if(m){const s=byCode.get(m[1].toLowerCase()+m[2].padStart(2,'0'));if(s)return[s]}return S.filter(s=>has(s.h))};
+const foundP=()=>P.people.filter(p=>has(p.h));
+function grouped(list){let o='',l='';for(const s of list){if(s.x.l!==l){l=s.x.l;o+=slotHead(s.x,true)}o+=card(s)}return o}
+
+function vDay(){
+  if(toks.length){
+    const l=found().filter(pass);
+    return'<div class="tools">'+filters()+'</div><p class="sum">'+(l.length===1?'1 session':l.length+' sessions')+' across all four days</p>'+(grouped(l.slice(0,limit))||'<p class="empty">No sessions match. Check the spelling, try fewer words, or look in People.</p>')+(l.length>limit?'<button class="btn more" id="more">Show all '+l.length+' sessions</button>':'');
+  }
+  const d=DAYS.find(d=>d.k===day),xs=P.slots.filter(x=>x.dt===d.dt);
+  const items=[...xs,...P.events.filter(e=>e.dt===d.dt||(d===DAYS[0]&&e.dt<d.dt))].sort((a,b)=>a.dt.localeCompare(b.dt)||a.a-b.a);
+  let shown=0;
+  const list=items.map(x=>{if(!x.s)return ev(x);const l=x.s.filter(pass);shown+=l.length;return l.length?slotHead(x)+l.map(card).join(''):''}).join('');
+  return'<div class="tools"><div class="jump">'+xs.map(x=>'<button data-slot="'+x.l.toLowerCase()+'" aria-label="Go to Session '+x.l+'"><b>'+x.l+'</b>'+time(startTime(x))+'</button>').join('')+'</div>'+filters()+'</div>'+list+(shown?'':'<p class="empty">No sessions on this day match those filters.</p>');
+}
+function pRow(p){
+  return'<div class="pp"><h3>'+T(p.la?p.la+', '+p.f:p.f)+'</h3>'+p.i.map(i=>'<div class="inst">'+T(i)+'</div>').join('')+p.s.map(([c,r])=>{const s=byCode.get(c.toLowerCase());return'<a href="#'+c.toLowerCase()+'"><span class="code">'+c+'</span><span><span class="t">'+T(s.ti)+'</span><span class="m">'+esc(r)+' · '+esc(s.x.d.slice(0,3))+', '+time(startTime(s.x))+(s.rm?' · '+esc(s.rm):'')+'</span></span></a>'}).join('')+'</div>';
+}
+const initial=p=>fold(p.la||p.f)[0].toUpperCase(),LET=[...new Set(P.people.map(initial))];
+function vPeople(){
+  if(toks.length){const l=foundP();return'<p class="sum">'+(l.length===1?'1 person':l.length+' people')+'</p>'+(l.slice(0,limit).map(pRow).join('')||'<p class="empty">No one by that name or institution. Check the spelling, or look in Sessions.</p>')+(l.length>limit?'<button class="btn more" id="more">Show all '+l.length+' people</button>':'')}
+  const nx=LET[LET.indexOf(letter)+1];
+  return'<div class="slot"><h2>'+letter+'</h2></div>'+P.people.filter(p=>initial(p)===letter).map(pRow).join('')+(nx?'<button class="btn more" data-let="'+nx+'">Next: '+nx+'</button>':'');
+}
+function vMine(){
+  const l=mineS().filter(s=>!toks.length||has(s.h));
+  if(!l.length)return'<p class="empty">'+(toks.length?'No starred sessions match that search.':'No starred sessions yet. Tap the star on any session to add it here.')+'</p>';
+  let o='<div class="tools"><button class="btn" id="copy">Copy my schedule</button></div>';
+  for(const x of P.slots){const g=l.filter(s=>s.x===x);if(g.length)o+=slotHead(x,true)+(g.length>1?'<p class="warn">You have '+g.length+' sessions starred at this time.</p>':'')+g.map(card).join('')}
+  return o;
+}
+function sub(){
+  const w=$('#subin'),az=view==='people';$('#sub').className='sub'+(az?' az':'');$('#sub').hidden=view==='mine'||!!toks.length;
+  w.innerHTML=az?LET.map(l=>'<button data-let="'+l+'" aria-current="'+(l===letter)+'">'+l+'</button>').join(''):DAYS.map(d=>'<button data-day="'+d.k+'" aria-current="'+(d.k===day)+'" aria-label="'+esc(d.d)+'">'+d.d.slice(0,3)+' '+d.n+'</button>').join('');
+  const c=w.querySelector('[aria-current=true]');if(az&&c)w.scrollLeft=c.offsetLeft-w.offsetLeft-w.clientWidth/2+20;
+}
+function tabs(){
+  const n=toks.length;
+  const t={day:'Sessions'+(n?' ('+found().filter(pass).length+')':''),people:'People'+(n?' ('+foundP().length+')':''),mine:'My schedule'+(stars.size?' ('+mineS().length+')':'')};
+  for(const k in t){const b=$('#t-'+k);b.textContent=t[k];b.setAttribute('aria-current',view===k)}
+}
+const off=()=>(parseFloat(getComputedStyle(ctl).top)||0)+ctl.offsetHeight;
+const setOff=()=>document.documentElement.style.setProperty('--off',off()+'px');
+const to=el=>scrollTo(0,el.getBoundingClientRect().top+scrollY-off());
+const top_=()=>{const y=main.getBoundingClientRect().top+scrollY-off();if(scrollY>y)scrollTo(0,y)};
+function render(){toks=fold(q).split(' ').filter(Boolean);tabs();sub();main.innerHTML=view==='people'?vPeople():view==='mine'?vMine():vDay();setOff()}
+function fill(d){const b=d.querySelector('.body');if(!b.firstChild)b.innerHTML=body(byId.get(d.dataset.id))}
+
+/* ---- each view has its own address, so Back works and a session can be linked: #a05, #thu, #people-m, #mine ---- */
+const qs={};let last=null;
+function route(){
+  const h=location.hash.slice(1).toLowerCase(),s=byCode.get(h);
+  if(last!==null&&last!==h)qs[last]=q;
+  const nav=last!==h;last=h;limit=60;
+  if(s){q='';view='day';day=DAYS.find(d=>d.dt===s.x.dt).k;if(!pass(s))floor=type=''}
+  else{
+    if(nav)q=qs[h]||'';
+    const d=DAYS.find(d=>d.k===h);
+    if(h.startsWith('people')){view='people';const l=h.slice(7).toUpperCase();if(LET.includes(l))letter=l}
+    else if(h==='mine')view='mine';else{view='day';if(d)day=d.k}
+  }
+  qi.value=q;render();
+  if(s){const c=document.getElementById(h),d=c.querySelector('details');d.open=true;fill(d);to(c)}else top_();
+}
+const go=(h,keep)=>{if(keep)qs[h]=q;else delete qs[h];if(location.hash.slice(1)===h)route();else location.hash=h};
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button,a');if(!b)return;const d=b.dataset;
+  if(b.classList.contains('star')){const on=!stars.has(d.id);on?stars.add(d.id):stars.delete(d.id);save();b.setAttribute('aria-pressed',on);tabs();return}
+  if(d.p!==undefined){qs.people=d.p;location.hash='people';return}
+  if(d.go){go(d.go==='day'?day:d.go==='people'?'people-'+letter.toLowerCase():'mine',true);return}
+  if(d.day){go(d.day);return}
+  if(d.let){go('people-'+d.let.toLowerCase());return}
+  if(d.slot){const t=document.getElementById('slot-'+d.slot);if(t)to(t);return}
+  if(b.id==='more'){limit=1e9;render();return}
+  if(b.id==='copy'){
+    const t='My SCMS 2027 schedule\n'+P.slots.map(x=>{const g=mineS().filter(s=>s.x===x);return g.length?'\n'+x.d+', '+x.t+'\n'+g.map(s=>s.c+'  '+bare(s.ti)+(s.su?': '+bare(s.su):'')+'\n     '+(s.rm?s.rm+', '+s.fl:'Room to come')).join('\n')+'\n':''}).join('');
+    const ok=m=>{b.textContent=m;setTimeout(()=>b.textContent='Copy my schedule',2000)};
+    try{navigator.clipboard.writeText(t).then(()=>ok('Copied'),()=>ok('Copying is blocked here'))}catch(_){ok('Copying is blocked here')}
+    return}
+  if(b.hash&&b.hash===location.hash){e.preventDefault();route()}
+});
+document.addEventListener('toggle',e=>{if(e.target.open&&e.target.dataset.id)fill(e.target)},true);
+document.addEventListener('change',e=>{if(e.target.id==='floor')floor=e.target.value;else if(e.target.id==='type')type=e.target.value;else return;const id=e.target.id;render();$('#'+id).focus()});
+let tm;qi.addEventListener('input',()=>{clearTimeout(tm);tm=setTimeout(()=>{q=qi.value;limit=60;render();top_()},120)});
+qi.addEventListener('keydown',e=>{if(e.key==='Enter')qi.blur()});
+addEventListener('hashchange',route);addEventListener('resize',setOff);
+route();
+}
+</script>
+</body>
+</html>
